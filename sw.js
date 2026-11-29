@@ -1,5 +1,5 @@
 /* DESCENT 4.0 — version-consistent offline cache. */
-const CACHE='descent-pwa-4.0.2-v1';
+const CACHE='descent-pwa-4.0.3-v1';
 const ASSETS=['index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 const scope=self.registration.scope;
 const absolute=p=>new URL(p,scope).href;
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const responses=await Promise.all(ASSETS.map(async path=>{
    const response=await fetch(absolute(path),{cache:'reload'});
    if(!response.ok)throw Error('Asset unavailable: '+path);
-   if(path==='index.html'&&!(await response.clone().text()).includes('<meta name="descent-release" content="4.0.2">'))throw Error('Release mismatch');
+   if(path==='index.html'&&!(await response.clone().text()).includes('<meta name="descent-release" content="4.0.3">'))throw Error('Release mismatch');
    return response;
   }));
   const cache=await caches.open(CACHE);
